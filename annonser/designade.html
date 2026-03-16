@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designade annonser | pluggaNP.se</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.mockup-section { margin-bottom: 4rem; }
+.mockup-section-header { margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+.mockup-section-header h2 { margin: 0; }
+.mockup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; align-items: start; }
+.ad-mockup { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.ad-mockup-meta { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.ad-mockup-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-400); text-align: center; }
+
+/* Post frame */
+.post-frame { width: 100%; max-width: 320px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(0,0,0,0.08); background: #fff; }
+.post-frame-header { padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.6rem; background: #fff; }
+.post-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #1A3578, #C9A84C); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 0.65rem; flex-shrink: 0; font-family: 'DM Serif Display', serif; }
+.post-username { font-size: 0.78rem; font-weight: 700; color: #000; line-height: 1.2; }
+.post-username small { display: block; font-size: 0.65rem; font-weight: 400; color: #888; }
+.post-follow { font-size: 0.72rem; font-weight: 700; color: #3897F0; margin-left: auto; flex-shrink: 0; }
+.post-image { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; position: relative; overflow: hidden; flex-direction: column; text-align: center; }
+.post-footer { padding: 0.75rem 1rem 1rem; background: #fff; }
+.post-footer .likes { font-size: 0.75rem; font-weight: 700; color: #000; margin-bottom: 0.25rem; }
+.post-footer .caption { font-size: 0.78rem; color: #262626; line-height: 1.5; }
+.post-footer .caption strong { font-weight: 700; }
+
+/* Story frame */
+.story-wrap { display: flex; justify-content: center; }
+.story-frame { width: 175px; height: 310px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); position: relative; display: flex; flex-direction: column; padding: 1rem; }
+.story-progress { display: flex; gap: 3px; width: 100%; margin-bottom: 0.75rem; }
+.story-progress-bar { flex: 1; height: 2px; background: rgba(255,255,255,0.3); border-radius: 1px; }
+.story-progress-bar.fill { background: rgba(255,255,255,0.9); }
+.story-top { display: flex; align-items: center; gap: 0.4rem; margin-bottom: auto; }
+.story-ava { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #1A3578, #C9A84C); border: 1px solid rgba(255,255,255,0.4); }
+.story-handle { font-size: 0.62rem; font-weight: 700; color: rgba(255,255,255,0.9); }
+.story-time { font-size: 0.56rem; color: rgba(255,255,255,0.5); margin-left: auto; }
+.story-content { margin-top: auto; padding-bottom: 0.5rem; }
+.story-swipe { text-align: center; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+
+/* Facebook frame */
+.fb-frame { width: 100%; max-width: 320px; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.12); background: #fff; border: 1px solid #dddfe2; }
+.fb-header { padding: 0.875rem 1rem; display: flex; align-items: flex-start; gap: 0.6rem; }
+.fb-page-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fb-page-icon span { font-family: 'DM Serif Display', serif; color: var(--gold); font-size: 0.78rem; font-weight: 400; }
+.fb-page-name { font-size: 0.82rem; font-weight: 700; color: #050505; line-height: 1.2; }
+.fb-sponsored { font-size: 0.72rem; color: #65676B; display: flex; align-items: center; gap: 0.25rem; }
+.fb-body-text { font-size: 0.875rem; color: #050505; padding: 0 1rem 0.75rem; line-height: 1.55; }
+.fb-image { width: 100%; aspect-ratio: 1.91; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; flex-direction: column; padding: 1.5rem; text-align: center; }
+.fb-cta-bar { padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; background: #F0F2F5; border-top: 1px solid #E4E6EB; }
+.fb-link-meta small { display: block; font-size: 0.65rem; color: #65676B; text-transform: uppercase; letter-spacing: 0.06em; }
+.fb-link-meta strong { font-size: 0.78rem; color: #050505; }
+.fb-cta-button { background: #E4E6EB; border: none; border-radius: 6px; padding: 0.45rem 1rem; font-size: 0.78rem; font-weight: 700; cursor: default; color: #050505; }
+
+/* TikTok frame */
+.tiktok-frame { width: 175px; height: 310px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25); position: relative; background: #000; display: flex; flex-direction: column; }
+.tiktok-video { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1.25rem; flex-direction: column; text-align: center; position: relative; }
+.tiktok-sidebar { position: absolute; right: 0.5rem; bottom: 3rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.tiktok-side-icon { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.tiktok-side-icon .icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+.tiktok-side-icon span { font-size: 0.5rem; color: rgba(255,255,255,0.7); }
+.tiktok-bottom { padding: 0.5rem 0.75rem; background: rgba(0,0,0,0.5); }
+.tiktok-user { font-size: 0.65rem; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+.tiktok-desc { font-size: 0.6rem; color: rgba(255,255,255,0.7); line-height: 1.4; }
+.tiktok-music { font-size: 0.55rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; display: flex; align-items: center; gap: 0.2rem; }
+
+/* Ad Design Elements */
+.plugga-logo { font-family: 'DM Serif Display', serif; letter-spacing: -0.02em; }
+.plugga-logo em { font-style: italic; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">
+    <a href="../index.html" style="color:inherit;text-decoration:none;">plugga<span>NP</span>.se</a>
+    <small>Annonsbibliotek</small>
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Strategi</a></li>
+    <li><a href="index.html">Alla kategorier</a></li>
+    <li><a href="ungdomar.html">Ungdomar</a></li>
+    <li><a href="foraldrar.html">Föräldrar</a></li>
+    <li><a href="epost.html">E-postmallar</a></li>
+    <li><a href="designade.html" class="active nav-cta">Designade annonser</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Annonsbibliotek</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Designade annonser</span>
+    </div>
+    <h1 style="margin-top:1rem;">Designade annonser</h1>
+    <p>Färdiga annonsmockups med typografi, färger och layout — redo att producera. Klicka för att se varje annons i fullstorlek.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- ==========================================
+         INSTAGRAM POSTS
+    ========================================== -->
+    <div class="mockup-section">
+      <div class="mockup-section-header">
+        <span class="platform-badge platform-instagram">Instagram</span>
+        <h2>Instagram Posts — 1:1</h2>
+      </div>
+
+      <div class="mockup-grid">
+
+        <!-- IG POST 1: NP-Nyckeln (navy) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">NP-nyckeln</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram</span>
+            <span class="format-badge">Post 1:1</span>
+            <span class="format-badge">Ungdomar</span>
+          </div>
+          <div class="post-frame">
+            <div class="post-frame-header">
+              <div class="post-avatar">pNP</div>
+              <div><div class="post-username">plugganp.se <small>Utbildning</small></div></div>
+              <div class="post-follow">Följ</div>
+            </div>
+            <div class="post-image" style="background:linear-gradient(145deg,#0F172A 0%,#1A3578 100%);">
+              <div style="position:absolute;top:1.25rem;left:1.25rem;">
+                <span class="ad-tag">Insider</span>
+              </div>
+              <div style="width:100%;text-align:left;">
+                <div class="ad-divider" style="margin-bottom:1rem;"></div>
+                <div class="ad-headline" style="font-size:1.5rem;text-align:left;">De misslyckas inte<br>för att de är <em>dumma.</em></div>
+                <div class="ad-body" style="text-align:left;margin-top:0.75rem;">De misslyckas för att ingen lärt dem hur man skriver för NP.</div>
+              </div>
+              <div style="width:100%;margin-top:auto;">
+                <span class="ad-cta">Lär dig NP-nyckeln →</span>
+              </div>
+              <div class="ad-logo-watermark">plugga<span>NP</span>.se</div>
+            </div>
+            <div class="post-footer">
+              <div class="likes">❤️ 1 247 gillar</div>
+              <div class="caption"><strong>plugganp.se</strong> De flesta elever kan faktan. Det är skrivandet som avgör betyget. Vi lär dig det. 🔑 <span style="color:#888;">#nationellaprov #np2026 #religion #nianklass</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IG POST 2: 200 kr (clean white) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Priserbjudande</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram</span>
+            <span class="format-badge">Post 1:1</span>
+            <span class="format-badge">Alla</span>
+          </div>
+          <div class="post-frame">
+            <div class="post-frame-header">
+              <div class="post-avatar">pNP</div>
+              <div><div class="post-username">plugganp.se <small>Utbildning</small></div></div>
+              <div class="post-follow">Följ</div>
+            </div>
+            <div class="post-image" style="background:var(--cream);border-bottom:1px solid #e8e4dc;">
+              <div style="width:100%;text-align:center;">
+                <div style="font-family:'DM Serif Display',serif;font-size:4rem;color:var(--navy);line-height:1;margin-bottom:0.25rem;">200<span style="font-size:1.5rem;vertical-align:super;margin-left:0.1rem;color:var(--gold)">kr</span></div>
+                <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-400);margin-bottom:1.5rem;">Hela kursen. En gång.</div>
+                <div style="width:2rem;height:2px;background:var(--gold);margin:0 auto 1.5rem;"></div>
+                <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);line-height:1.3;">NP-förberedelse<br>byggd av lärare</div>
+                <div style="font-size:0.75rem;color:var(--gray-400);margin-top:0.5rem;">Inga bindningstider. Starta idag.</div>
+              </div>
+              <div class="ad-logo-watermark" style="color:var(--gray-200);">plugga<span style="color:var(--gold-dark)">NP</span>.se</div>
+            </div>
+            <div class="post-footer">
+              <div class="likes">❤️ 892 gillar</div>
+              <div class="caption"><strong>plugganp.se</strong> Privatläxhjälp kostar 500–800 kr/timme. En hel NP-kurs byggd av lärare: 200 kr. Länk i bio. <span style="color:#888;">#plugga #nationellaprov #nian</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IG POST 3: Läraren avslöjar (dark) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Läraren avslöjar</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram</span>
+            <span class="format-badge">Post 1:1</span>
+            <span class="format-badge">Ungdomar</span>
+          </div>
+          <div class="post-frame">
+            <div class="post-frame-header">
+              <div class="post-avatar">pNP</div>
+              <div><div class="post-username">plugganp.se <small>Utbildning</small></div></div>
+              <div class="post-follow">Följ</div>
+            </div>
+            <div class="post-image" style="background:var(--black);flex-direction:column;align-items:flex-start;padding:1.75rem;">
+              <span class="ad-tag ad-tag-white" style="font-size:0.58rem;">Läraren avslöjar 🔑</span>
+              <div style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#fff;line-height:1.3;margin-bottom:0.75rem;">Tre ord som dödar<br>ditt NP-svar:</div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;width:100%;margin-bottom:auto;">
+                <div style="background:rgba(255,255,255,0.06);border-left:2px solid var(--gold);padding:0.5rem 0.75rem;border-radius:0 4px 4px 0;">
+                  <div style="font-size:0.68rem;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">1.</div>
+                  <div style="font-size:0.78rem;color:#fff;">"Till exempel..."<span style="color:rgba(255,255,255,0.45);font-size:0.7rem;"> utan förklaring</span></div>
+                </div>
+                <div style="background:rgba(255,255,255,0.06);border-left:2px solid var(--gold);padding:0.5rem 0.75rem;border-radius:0 4px 4px 0;">
+                  <div style="font-size:0.68rem;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">2.</div>
+                  <div style="font-size:0.78rem;color:#fff;">Fakta utan koppling<span style="color:rgba(255,255,255,0.45);font-size:0.7rem;"> till frågan</span></div>
+                </div>
+                <div style="background:rgba(255,255,255,0.06);border-left:2px solid var(--gold);padding:0.5rem 0.75rem;border-radius:0 4px 4px 0;">
+                  <div style="font-size:0.68rem;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">3.</div>
+                  <div style="font-size:0.78rem;color:#fff;">Ja/Nej-svar<span style="color:rgba(255,255,255,0.45);font-size:0.7rem;"> på analytiska frågor</span></div>
+                </div>
+              </div>
+              <span class="ad-cta" style="margin-top:1rem;font-size:0.65rem;">Lär dig rätt på pluggaNP.se →</span>
+              <div class="ad-logo-watermark">plugga<span>NP</span>.se</div>
+            </div>
+            <div class="post-footer">
+              <div class="caption"><strong>plugganp.se</strong> Vi lär dig undvika dem. 📖 <span style="color:#888;">#np2026 #lärartips #nationellaprov</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IG POST 4: Credentials (gold accent) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Grundare &amp; credentials</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram</span>
+            <span class="format-badge">Post 1:1</span>
+            <span class="format-badge">Föräldrar</span>
+          </div>
+          <div class="post-frame">
+            <div class="post-frame-header">
+              <div class="post-avatar">pNP</div>
+              <div><div class="post-username">plugganp.se <small>Utbildning</small></div></div>
+              <div class="post-follow">Följ</div>
+            </div>
+            <div class="post-image" style="background:linear-gradient(160deg,#0A0A0F 0%,#1E2D4A 100%);flex-direction:column;align-items:flex-start;padding:1.5rem;">
+              <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Inte ett techbolag</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:1.25rem;color:#fff;line-height:1.2;margin-bottom:1rem;">Byggd av lärare<br>som <em>rättat NP.</em></div>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;width:100%;margin-bottom:1rem;">
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <div style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+                  <span style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Simon — Gymnasielärare, Guldäpplet 2025</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <div style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+                  <span style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Hugo — Lärare, forskar Uppsala Univ.</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <div style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+                  <span style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Johanna — 6 år religionsvetenskap</span>
+                </div>
+              </div>
+              <span class="ad-cta" style="font-size:0.65rem;">pluggaNP.se — 200 kr/ämne</span>
+              <div class="ad-logo-watermark">plugga<span>NP</span>.se</div>
+            </div>
+            <div class="post-footer">
+              <div class="caption"><strong>plugganp.se</strong> Fem syskon. Tre lärare. En plattform. För ditt barn. <span style="color:#888;">#nationellaprov #lärare #SO</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /mockup-grid -->
+    </div>
+
+    <!-- ==========================================
+         STORIES
+    ========================================== -->
+    <div class="mockup-section">
+      <div class="mockup-section-header">
+        <span class="platform-badge platform-instagram">Instagram</span>
+        <h2>Stories — 9:16</h2>
+      </div>
+
+      <div class="mockup-grid">
+
+        <!-- Story 1: Countdown (stress) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">NP Countdown</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram Story</span>
+            <span class="format-badge">Ungdomar</span>
+          </div>
+          <div class="story-wrap">
+            <div class="story-frame" style="background:linear-gradient(180deg,#7F1D1D 0%,#1A0505 100%);">
+              <div class="story-progress"><div class="story-progress-bar fill"></div><div class="story-progress-bar fill"></div><div class="story-progress-bar"></div><div class="story-progress-bar"></div><div class="story-progress-bar"></div></div>
+              <div class="story-top"><div class="story-ava"></div><span class="story-handle">plugganp.se</span><span class="story-time">nu</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0.5rem 0;">
+                <div style="font-size:0.55rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5rem;">NP ÄR OM</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:3.5rem;color:#fff;line-height:0.9;">42</div>
+                <div style="font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.3rem;">DAGAR</div>
+                <div style="width:1.5rem;height:1.5px;background:rgba(255,255,255,0.2);margin:0.75rem auto;"></div>
+                <div style="font-family:'DM Serif Display',serif;font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.3;">Har du<br>börjat?</div>
+              </div>
+              <div style="background:rgba(201,168,76,1);border-radius:6px;padding:0.5rem 0.75rem;text-align:center;margin-top:0.5rem;">
+                <div style="font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#000;">Börja på pluggaNP.se</div>
+              </div>
+              <div class="story-swipe" style="margin-top:0.5rem;">Svep upp ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2: Empowerment (positive) -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Empowerment</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram Story</span>
+            <span class="format-badge">Positiv</span>
+          </div>
+          <div class="story-wrap">
+            <div class="story-frame" style="background:linear-gradient(165deg,#1A3578 0%,#0F172A 100%);">
+              <div class="story-progress"><div class="story-progress-bar fill"></div><div class="story-progress-bar fill"></div><div class="story-progress-bar fill"></div><div class="story-progress-bar"></div><div class="story-progress-bar"></div></div>
+              <div class="story-top"><div class="story-ava"></div><span class="story-handle">plugganp.se</span><span class="story-time">nu</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0.5rem 0;">
+                <div style="font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Vi tror på dig</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#fff;line-height:1.25;">Du är mer<br>redo än<br>du <em style="color:var(--gold);">tror.</em></div>
+                <div style="width:1.5rem;height:1.5px;background:var(--gold);margin:0.75rem 0;"></div>
+                <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);line-height:1.5;">Nu handlar det om<br>att visa det — på rätt sätt.</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:0.5rem 0.75rem;text-align:center;">
+                <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;">pluggaNP.se</div>
+              </div>
+              <div class="story-swipe" style="margin-top:0.5rem;">Svep upp ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3: Föräldrar -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Föräldrar — Story</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-instagram">Instagram Story</span>
+            <span class="format-badge">Föräldrar</span>
+          </div>
+          <div class="story-wrap">
+            <div class="story-frame" style="background:var(--cream);">
+              <div class="story-progress"><div class="story-progress-bar" style="background:rgba(15,23,42,0.2);"></div><div class="story-progress-bar fill" style="background:rgba(15,23,42,0.8);"></div><div class="story-progress-bar" style="background:rgba(15,23,42,0.2);"></div><div class="story-progress-bar" style="background:rgba(15,23,42,0.2);"></div><div class="story-progress-bar" style="background:rgba(15,23,42,0.2);"></div></div>
+              <div class="story-top"><div class="story-ava"></div><span class="story-handle" style="color:var(--navy);">plugganp.se</span><span class="story-time" style="color:var(--gray-400);">nu</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0.5rem 0;">
+                <div style="font-size:0.5rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:0.5rem;">NP om 6 veckor</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);line-height:1.25;margin-bottom:0.75rem;">Pluggar ditt barn<br><em style="color:var(--blue);">rätt?</em></div>
+                <div style="width:1.5rem;height:1.5px;background:var(--gold);margin-bottom:0.75rem;"></div>
+                <div style="font-size:0.6rem;color:var(--gray-500);line-height:1.6;">NP bedömer analytisk<br>förmåga — inte bara fakta.<br>De flesta vet inte det.</div>
+              </div>
+              <div style="background:var(--navy);border-radius:6px;padding:0.5rem 0.75rem;text-align:center;">
+                <div style="font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);">pluggaNP.se</div>
+                <div style="font-size:0.55rem;color:rgba(255,255,255,0.5);">200 kr · av lärare</div>
+              </div>
+              <div class="story-swipe" style="color:var(--gray-400);margin-top:0.5rem;">Svep upp ↑</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TIKTOK
+    ========================================== -->
+    <div class="mockup-section">
+      <div class="mockup-section-header">
+        <span class="platform-badge platform-tiktok">TikTok</span>
+        <h2>TikTok — videokort</h2>
+      </div>
+
+      <div class="mockup-grid">
+
+        <!-- TikTok 1: Läraren avslöjar -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Läraren avslöjar — Hook</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-tiktok">TikTok</span>
+            <span class="format-badge">Video 30 sek</span>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <div class="tiktok-frame">
+              <div class="tiktok-video" style="background:linear-gradient(180deg,#0A0A0F 0%,#0F172A 60%,#1A3578 100%);">
+                <div style="position:absolute;top:0;left:0;right:0;padding:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+                  <div style="flex:1;display:flex;gap:3px;">
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.4);border-radius:1px;"></div>
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.15);border-radius:1px;"></div>
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.15);border-radius:1px;"></div>
+                  </div>
+                </div>
+                <div style="text-align:left;width:100%;padding-right:2.5rem;">
+                  <span style="font-size:0.5rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--gold);color:#000;padding:0.15rem 0.4rem;border-radius:2px;margin-bottom:0.6rem;display:inline-block;">Läraren avslöjar</span>
+                  <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:#fff;line-height:1.2;">"Det finns en<br><em style="color:var(--gold);">hemlig kod</em><br>bakom NP."</div>
+                  <div style="font-size:0.6rem;color:rgba(255,255,255,0.5);margin-top:0.5rem;line-height:1.4;">Vi avslöjar den.<br>pluggaNP.se</div>
+                </div>
+                <div class="tiktok-sidebar">
+                  <div class="tiktok-side-icon"><div class="icon">❤️</div><span>2.4k</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">💬</div><span>143</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">↗️</div><span>Dela</span></div>
+                </div>
+              </div>
+              <div class="tiktok-bottom">
+                <div class="tiktok-user">@plugganp.se</div>
+                <div class="tiktok-desc">Läraren avslöjar: Det INGEN berättar om NP 🔑 #nationellaprov #np2026</div>
+                <div class="tiktok-music">♪ Originalljud — plugganp.se</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TikTok 2: Stress countdown -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Stress — Countdown</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-tiktok">TikTok</span>
+            <span class="format-badge">Video 15 sek</span>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <div class="tiktok-frame">
+              <div class="tiktok-video" style="background:linear-gradient(160deg,#450A0A 0%,#991B1B 100%);">
+                <div style="position:absolute;top:0;left:0;right:0;padding:0.75rem;display:flex;">
+                  <div style="flex:1;display:flex;gap:3px;">
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.5);border-radius:1px;"></div>
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.2);border-radius:1px;"></div>
+                  </div>
+                </div>
+                <div style="text-align:center;width:100%;padding-right:2.5rem;">
+                  <div style="font-size:0.5rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.25rem;">NP ÄR OM</div>
+                  <div style="font-family:'DM Serif Display',serif;font-size:3.5rem;color:#fff;line-height:1;margin-bottom:0.1rem;">42</div>
+                  <div style="font-size:0.5rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);">dagar</div>
+                  <div style="width:1.5rem;height:1.5px;background:rgba(255,255,255,0.3);margin:0.6rem auto;"></div>
+                  <div style="font-size:0.65rem;color:#fff;font-weight:600;">Har du börjat?</div>
+                </div>
+                <div class="tiktok-sidebar">
+                  <div class="tiktok-side-icon"><div class="icon">❤️</div><span>5.1k</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">💬</div><span>891</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">↗️</div><span>Dela</span></div>
+                </div>
+              </div>
+              <div class="tiktok-bottom">
+                <div class="tiktok-user">@plugganp.se</div>
+                <div class="tiktok-desc">42 dagar kvar. Vad pluggar du? plugganp.se #np2026 #nationellaprov #nian</div>
+                <div class="tiktok-music">♪ Originalljud — plugganp.se</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TikTok 3: Positiv/empowerment -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Empowerment</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-tiktok">TikTok</span>
+            <span class="format-badge">Video 20 sek</span>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <div class="tiktok-frame">
+              <div class="tiktok-video" style="background:linear-gradient(160deg,#0F172A 0%,#1E3A8A 100%);">
+                <div style="position:absolute;top:0;left:0;right:0;padding:0.75rem;display:flex;">
+                  <div style="flex:1;display:flex;gap:3px;">
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.6);border-radius:1px;"></div>
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.2);border-radius:1px;"></div>
+                    <div style="flex:1;height:2px;background:rgba(255,255,255,0.2);border-radius:1px;"></div>
+                  </div>
+                </div>
+                <div style="text-align:left;width:100%;padding-right:2.5rem;">
+                  <div style="font-size:0.5rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Du klarar det</div>
+                  <div style="font-family:'DM Serif Display',serif;font-size:1rem;color:#fff;line-height:1.3;">Du behöver inte<br>vara <em style="color:var(--gold);">perfekt.</em><br>Du behöver<br>en plan.</div>
+                  <div style="margin-top:0.6rem;">
+                    <span style="background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);border-radius:3px;padding:0.2rem 0.5rem;font-size:0.55rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;">pluggaNP.se 💙</span>
+                  </div>
+                </div>
+                <div class="tiktok-sidebar">
+                  <div class="tiktok-side-icon"><div class="icon">❤️</div><span>3.2k</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">💬</div><span>204</span></div>
+                  <div class="tiktok-side-icon"><div class="icon">↗️</div><span>Dela</span></div>
+                </div>
+              </div>
+              <div class="tiktok-bottom">
+                <div class="tiktok-user">@plugganp.se</div>
+                <div class="tiktok-desc">Du behöver inte vara perfekt inför NP. Du behöver plugga rätt 💙 plugganp.se</div>
+                <div class="tiktok-music">♪ Originalljud — plugganp.se</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================================
+         FACEBOOK ADS
+    ========================================== -->
+    <div class="mockup-section">
+      <div class="mockup-section-header">
+        <span class="platform-badge platform-facebook">Facebook</span>
+        <h2>Facebook Ads — Föräldrar</h2>
+      </div>
+
+      <div class="mockup-grid">
+
+        <!-- FB Ad 1: Är ditt barn redo? -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Föräldraoro — Awareness</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-facebook">Facebook</span>
+            <span class="format-badge">Feed Ad</span>
+            <span class="format-badge">Föräldrar</span>
+          </div>
+          <div class="fb-frame">
+            <div class="fb-header">
+              <div class="fb-page-icon"><span>pNP</span></div>
+              <div>
+                <div class="fb-page-name">pluggaNP.se</div>
+                <div class="fb-sponsored">Sponsrad · 🌐</div>
+              </div>
+            </div>
+            <div class="fb-body-text">NP i SO är om 6 veckor. De flesta elever kan faktan — men vet inte hur de ska <strong>skriva</strong> för att få bra betyg. Det är skillnaden vi lär ut.</div>
+            <div class="fb-image" style="background:linear-gradient(145deg,#0F172A,#1A3578);">
+              <div style="width:100%;text-align:center;">
+                <div style="font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">FRÅGA TILL DIG SOM FÖRÄLDER</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff;line-height:1.2;margin-bottom:0.75rem;">Vet ditt barn vad<br>läraren <em style="color:var(--gold);">faktiskt</em><br>letar efter?</div>
+                <div style="width:2rem;height:1.5px;background:var(--gold);margin:0 auto 0.75rem;"></div>
+                <div style="font-size:0.68rem;color:rgba(255,255,255,0.55);">Byggd av lärare · 200 kr/ämne</div>
+              </div>
+            </div>
+            <div class="fb-cta-bar">
+              <div class="fb-link-meta">
+                <small>PLUGGANP.SE</small>
+                <strong>Börja förberedelserna nu</strong>
+              </div>
+              <button class="fb-cta-button">Läs mer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FB Ad 2: Credentials -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Credentials — Lärarbakgrund</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-facebook">Facebook</span>
+            <span class="format-badge">Feed Ad</span>
+            <span class="format-badge">Föräldrar</span>
+          </div>
+          <div class="fb-frame">
+            <div class="fb-header">
+              <div class="fb-page-icon"><span>pNP</span></div>
+              <div>
+                <div class="fb-page-name">pluggaNP.se</div>
+                <div class="fb-sponsored">Sponsrad · 🌐</div>
+              </div>
+            </div>
+            <div class="fb-body-text">"Som lärare har jag rättat hundratals NP. Jag vet exakt vad som skiljer A från E." — Simon, gymnasielärare &amp; nominerad till Guldäpplet 2025.</div>
+            <div class="fb-image" style="background:var(--black);">
+              <div style="width:100%;text-align:left;padding:0.5rem 0;">
+                <div style="font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Inte ett techbolag</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;line-height:1.25;margin-bottom:0.75rem;">Byggd av<br>gymnasielärare.</div>
+                <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                  <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);">✓ Simon — Guldäpplet 2025</div>
+                  <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);">✓ Hugo — Forskar Uppsala</div>
+                  <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);">✓ Johanna — 6 år religionsvetenskap</div>
+                </div>
+              </div>
+            </div>
+            <div class="fb-cta-bar">
+              <div class="fb-link-meta">
+                <small>PLUGGANP.SE</small>
+                <strong>200 kr · Hela kursen</strong>
+              </div>
+              <button class="fb-cta-button">Köp nu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FB Ad 3: ROI/Pris -->
+        <div class="ad-mockup">
+          <div class="ad-mockup-title">Värde — Prisjämförelse</div>
+          <div class="ad-mockup-meta">
+            <span class="platform-badge platform-facebook">Facebook</span>
+            <span class="format-badge">Feed Ad</span>
+            <span class="format-badge">Föräldrar</span>
+          </div>
+          <div class="fb-frame">
+            <div class="fb-header">
+              <div class="fb-page-icon"><span>pNP</span></div>
+              <div>
+                <div class="fb-page-name">pluggaNP.se</div>
+                <div class="fb-sponsored">Sponsrad · 🌐</div>
+              </div>
+            </div>
+            <div class="fb-body-text">Privatlärare kostar 500–800 kr/timmen. pluggaNP.se kostar 200 kr för <strong>hela kursen</strong> — byggd av lärare som rättat nationella prov.</div>
+            <div class="fb-image" style="background:var(--gray-50);border-top:1px solid #e4e2dc;border-bottom:1px solid #e4e2dc;">
+              <div style="width:100%;display:flex;gap:0.75rem;align-items:stretch;">
+                <div style="flex:1;background:#fff;border:1.5px solid #e4e2dc;border-radius:8px;padding:0.75rem;text-align:center;">
+                  <div style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-400);margin-bottom:0.3rem;">Privatlärare</div>
+                  <div style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gray-400);line-height:1;">500 kr<span style="font-size:0.6rem;color:var(--gray-400);font-family:sans-serif;">/tim</span></div>
+                  <div style="font-size:0.58rem;color:var(--gray-400);margin-top:0.3rem;">1 session</div>
+                </div>
+                <div style="display:flex;align-items:center;font-size:0.7rem;color:var(--gray-400);font-weight:700;">vs</div>
+                <div style="flex:1;background:var(--navy);border-radius:8px;padding:0.75rem;text-align:center;position:relative;">
+                  <div style="position:absolute;top:-0.4rem;left:50%;transform:translateX(-50%);background:var(--gold);border-radius:3px;padding:0.1rem 0.5rem;font-size:0.52rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#000;white-space:nowrap;">Bäst värde</div>
+                  <div style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.3rem;margin-top:0.4rem;">pluggaNP.se</div>
+                  <div style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gold);line-height:1;">200 kr</div>
+                  <div style="font-size:0.58rem;color:rgba(255,255,255,0.5);margin-top:0.3rem;">Hela kursen</div>
+                </div>
+              </div>
+            </div>
+            <div class="fb-cta-bar">
+              <div class="fb-link-meta">
+                <small>PLUGGANP.SE</small>
+                <strong>Starta idag — 200 kr</strong>
+              </div>
+              <button class="fb-cta-button">Köp nu</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="padding-top:2rem;border-top:1px solid var(--gray-200);display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline">← Alla kategorier</a>
+      <a href="epost.html" class="btn btn-outline">E-postmallar</a>
+      <a href="ungdomar.html" class="btn btn-outline">Textbaserade annonser</a>
+      <a href="../index.html" class="btn btn-dark">Kampanjstrategi</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>pluggaNP.se — Designade annonser 2026 | <a href="index.html">Annonsbibliotek</a></p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

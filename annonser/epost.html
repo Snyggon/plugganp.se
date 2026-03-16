@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-postmallar — Skolor &amp; Huvudmän | pluggaNP.se</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tips-box {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.tips-box p { color: rgba(255,255,255,0.6); font-size: 0.875rem; margin: 0; }
+.tips-box h4 { color: var(--gold); font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.email-sequence { counter-reset: email-step; }
+.email-card { counter-increment: email-step; }
+.step-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0;
+}
+.step-indicator::before {
+  content: counter(email-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.timing-badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(201,168,76,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.25);
+}
+.connector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  color: var(--gray-400);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding-left: 1.5rem;
+}
+.connector::before { content: '↓'; font-size: 1rem; color: var(--gray-200); }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">
+    <a href="../index.html" style="color:inherit;text-decoration:none;">plugga<span>NP</span>.se</a>
+    <small>Annonsbibliotek</small>
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Strategi</a></li>
+    <li><a href="index.html">Alla kategorier</a></li>
+    <li><a href="ungdomar.html">Ungdomar</a></li>
+    <li><a href="foraldrar.html">Föräldrar</a></li>
+    <li><a href="epost.html" class="active">E-postmallar</a></li>
+    <li><a href="designade.html" class="nav-cta">Designade annonser</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Annonsbibliotek</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>E-postmallar — Skolor &amp; Huvudmän</span>
+    </div>
+    <h1 style="margin-top:1rem;">E-postmallar</h1>
+    <p>Kompletta e-postmallar för rektorer, SO-lärare och utbildningschefer. Kopiera, personalisera och skicka.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Tips box -->
+    <div class="tips-box">
+      <div>
+        <h4>Strategi för skolor</h4>
+        <p>Skolor fattar inte impulsbeslut. Processen är: kännedom → pilottestning → beslut → budget. Er uppgift är att ta er in på steg 1 och 2. Gratis pilotprogram är ert starkaste verktyg. Personalisera alltid med skolans namn och rektors namn för bäst effekt.</p>
+      </div>
+    </div>
+
+    <!-- SECTION: REKTORER -->
+    <div class="section-header" style="margin-top:0;">
+      <div class="section-label">Målgrupp 1</div>
+      <h2>Rektorer</h2>
+      <p>Huvudbeslutsfattare för pedagogiska verktyg på skolan. Nås bäst via personlig, kortfattad e-post.</p>
+    </div>
+
+    <div class="email-sequence">
+
+      <!-- Email 1: Kallt utskick -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator">Utskick 1 — Kallt mail</div>
+            <h3 style="margin-top:0.5rem;">Gratis pilotprogram — Initial kontakt</h3>
+          </div>
+          <span class="timing-badge">Dag 1</span>
+        </div>
+        <div class="email-subject">
+          <span>Ämne:</span> Kostnadsfritt NP-stöd till er skolas niondeklassare — intresserade?
+        </div>
+        <div class="email-body">Hej [Förnamn],
+
+Jag heter [Ditt namn] och är en av grundarna av pluggaNP.se — Sveriges första digitala plattform specifikt för förberedelse inför nationella proven i SO.
+
+Plattformen är byggd av gymnasielärare med djup erfarenhet av NP. Simon [Efternamn], nominerad till Guldäpplet 2025, och Hugo [Efternamn], gymnasielärare i religion och historia som även forskar på Uppsala universitet, har lett utvecklingen av det pedagogiska innehållet.
+
+Vi erbjuder er skola kostnadsfri tillgång till hela Religion-kursen inför NP i vår.
+
+Det enda vi ber om i gengäld är att era SO-lärare delar sina erfarenheter av plattformen i ett kort formulär — vilket tar ca 10 minuter.
+
+Kursen innehåller:
+• Strukturerat faktamaterial anpassat för NP:s bedömningskriterier
+• NP-liknande övningsfrågor med fokus på analytisk förmåga
+• Quiz och flashcards för effektiv repetition
+• "NP-nyckeln" — hur eleverna formulerar svar som ger höga betyg
+
+Vi erbjuder just nu 5 pilotskolor. Intresse finns redan från andra skolor i er region.
+
+Kan vi boka ett kort samtal på 15 minuter, eller vill du ha mer information direkt?
+
+Med vänliga hälsningar,
+[Ditt namn]
+[Titel], pluggaNP.se
+[E-post] | [Telefon]
+plugganp.se</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Rekommenderad längd: 150–200 ord. Kortfattat = respektfullt.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+      <div class="connector">Om inget svar efter 5 dagar — skicka uppföljning</div>
+
+      <!-- Email 2: Uppföljning -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator">Utskick 2 — Uppföljning</div>
+            <h3 style="margin-top:0.5rem;">Kort uppföljning</h3>
+          </div>
+          <span class="timing-badge">Dag 6</span>
+        </div>
+        <div class="email-subject">
+          <span>Ämne:</span> Re: Kostnadsfritt NP-stöd — kort uppföljning
+        </div>
+        <div class="email-body">Hej [Förnamn],
+
+Hörde av mig förra veckan angående gratis pilottillgång till pluggaNP.se för era niondeklassare inför NP i SO.
+
+Förstår att du har mycket på gång. Vill bara höra om det är något du kan tänka dig att titta närmare på — eller om du vill att jag skickar vår korta produktöversikt (1 sida) istället?
+
+Vi har fortfarande platser kvar i pilotprogrammet.
+
+Mvh,
+[Ditt namn]
+plugganp.se</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Kort och icke-påträngande. Ge dem ett enkelt nästa steg.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+      <div class="connector">Om intresse visas — skicka faktablad och bekräftelse</div>
+
+      <!-- Email 3: Bekräftelse pilot -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator">Utskick 3 — Bekräftelse</div>
+            <h3 style="margin-top:0.5rem;">Välkommen till pilotprogrammet</h3>
+          </div>
+          <span class="timing-badge">Vid intresse</span>
+        </div>
+        <div class="email-subject">
+          <span>Ämne:</span> Välkommen som pilotskola — här är era inloggningsuppgifter
+        </div>
+        <div class="email-body">Hej [Förnamn],
+
+Tack för att ni vill delta som pilotskola — det känns verkligen meningsfullt!
+
+Här är hur vi kommer igång:
+
+1. Eleverna registrerar sig på plugganp.se med sin e-post
+2. Kursen i Religion är direkt tillgänglig och kostnadsfri för er skola
+3. Ni och era lärare når oss på [e-post] om ni har frågor
+
+Vi ber om ett enkelt omdöme från undervisande SO-lärare efter att eleverna använt plattformen i 1–2 veckor.
+
+Bifogar vår korta lärarguide (PDF) som förklarar hur kursen är uppbyggd och hur den passar in i er undervisning.
+
+Vi ser verkligen fram emot att höra hur det går!
+
+Med vänliga hälsningar,
+[Ditt namn]
+pluggaNP.se</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Bifoga: Lärarguide PDF + faktablad</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+    </div><!-- /email-sequence rektorer -->
+
+    <!-- SECTION: SO-LÄRARE -->
+    <div class="section-header" style="margin-top:4rem;">
+      <div class="section-label">Målgrupp 2</div>
+      <h2>SO-lärare</h2>
+      <p>Påverkar inköpsbeslut nerifrån. Nås via lärarnätverk, Facebook-grupper och direktmail. Kollegaston fungerar bäst.</p>
+    </div>
+
+    <div class="email-sequence">
+
+      <!-- SO-lärare mail 1 -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator">Utskick 1 — Kollegatilltalet</div>
+            <h3 style="margin-top:0.5rem;">Lärare till lärare</h3>
+          </div>
+          <span class="timing-badge">Initial</span>
+        </div>
+        <div class="email-subject">
+          <span>Ämne:</span> Gratis NP-verktyg till dina niondeklassare — ta en titt?
+        </div>
+        <div class="email-body">Hej [Förnamn],
+
+Jag heter [Ditt namn] och är en av grundarna av pluggaNP.se. Vi är själva lärare — Hugo undervisar i religion och historia och forskar på Uppsala, Simon är gymnasielärare nominerad till Guldäpplet 2025.
+
+Vi har byggt det verktyg vi alltid velat haft till eleverna inför NP i SO.
+
+Det som gör pluggaNP.se annorlunda är att vi fokuserar på det som faktiskt skiljer E från A: förmågan att formulera analytiska svar i NP-format. Det är en teknik som kan tränas — men som sällan övas explicit i ordinarie undervisning.
+
+Vi letar nu efter 3–5 skolor som vill testa plattformen gratis inför årets NP i religion — och gärna ge oss ärlig feedback på hur den fungerar i praktiken.
+
+Om du är nyfiken — svara bara på det här mailet så skickar jag tillgång direkt. Inga krångliga processer.
+
+Kollegiala hälsningar,
+[Ditt namn]
+pluggaNP.se</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Ton: kollega, inte säljare. Betona den gemensamma bakgrunden som lärare.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+      <!-- SO-lärare: Facebook-grupp-inlägg -->
+      <div class="email-card" style="margin-top:1.5rem;">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator" style="counter-increment:none;">Facebook-grupp — Organiskt inlägg</div>
+            <h3 style="margin-top:0.5rem;">Inlägg till SO-lärargrupper</h3>
+          </div>
+          <span class="timing-badge">Organiskt</span>
+        </div>
+        <div class="email-subject">
+          <span>Grupper:</span> "SO-lärare i Sverige" · "Religionskunskap lärare" · Lärarförbundets grupperingar
+        </div>
+        <div class="email-body">Hej alla SO-lärare! 👋
+
+Vi är ett gäng syskon som har byggt pluggaNP.se — en digital plattform för niondeklassare inför NP i SO.
+
+Bakgrunden: Vi är lärare (religion, historia, SO) och har länge sett samma mönster — elever som kan faktan men inte vet hur de ska formulera sig i NP-format. Det är en specific skill som vi sällan hinner lära ut i ordinarie undervisning.
+
+Plattformen innehåller:
+→ Strukturerat faktamaterial anpassat för NP
+→ NP-liknande övningsfrågor med fokus på analytisk förmåga
+→ "NP-nyckeln" — hur man skriver svar som ger höga betyg
+
+Vi söker just nu 5 skolor som vill testa gratis inför årets NP. DM:a mig eller besök plugganp.se om ni är intresserade.
+
+Tar också emot feedback och synpunkter — vi vill bygga något som faktiskt hjälper er i klassrummet. 🙏</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Publicera i lärargrupper på Facebook. Alltid transparent om att det är er produkt.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION: UTBILDNINGSCHEFER -->
+    <div class="section-header" style="margin-top:4rem;">
+      <div class="section-label">Målgrupp 3</div>
+      <h2>Utbildningschefer &amp; Kommuner</h2>
+      <p>Kommunala beslutsfattare som kan köpa in för alla skolor i kommunen. Formellare ton, mer data-fokus.</p>
+    </div>
+
+    <div class="email-sequence">
+
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <div class="step-indicator">Utskick 1 — Kommunalt</div>
+            <h3 style="margin-top:0.5rem;">Skalbar lösning för kommunens skolor</h3>
+          </div>
+          <span class="timing-badge">Initial</span>
+        </div>
+        <div class="email-subject">
+          <span>Ämne:</span> Digitalt stöd för NP-resultat i SO — kostnadsfri pilot för [Kommunnamn]
+        </div>
+        <div class="email-body">Hej [Förnamn],
+
+Jag kontaktar er eftersom pluggaNP.se erbjuder ett digitalt verktyg som kan stödja niondeklassare i [Kommunnamn] inför nationella proven i SO.
+
+Nationella proven bedömer inte enbart faktakunskaper — de kräver förmåga att analysera och resonera enligt specifika bedömningskriterier. Det är en färdighet som många elever saknar träning i, och som direkt påverkar NP-resultaten.
+
+pluggaNP.se adresserar precis detta: plattformen är byggd av gymnasielärare med dokumenterad erfarenhet av NP-bedömning, och tränar eleverna specifikt på de analytiska aspekter som skiljer lägre från högre betygsnivåer.
+
+Vi erbjuder kommunen:
+• Kostnadsfri tillgång till Religion-kursen för utvalda skolor under vårterminens NP-period
+• Enkel onboarding — elever igång på under 5 minuter
+• Uppföljning av användning och lärares omdöme
+
+Pris vid breddinförande: 200 kr per elev, per ämne. Volymrabatt vid kommunavtal.
+
+Kan vi boka ett kort möte — 20 minuter — för att presentera plattformen och diskutera hur den kan passa in i er satsning på förbättrade NP-resultat?
+
+Med vänliga hälsningar,
+[Ditt namn]
+pluggaNP.se
+[E-post] | plugganp.se</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Formellare ton. Nämn volymrabatt — det signalerar att ni tänker kommunalt.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION: LINKEDIN -->
+    <div class="section-header" style="margin-top:4rem;">
+      <div class="section-label">Kanal</div>
+      <h2>LinkedIn — organiska inlägg</h2>
+      <p>Rektorer och skolchefer finns på LinkedIn. Organisk närvaro bygger förtroende och inkommande leads.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <h3>LinkedIn — First mover-inlägg</h3>
+          </div>
+          <span class="timing-badge">Organiskt</span>
+        </div>
+        <div class="email-body">Vi har byggt Sveriges första plattform specifikt för förberedelse inför nationella proven i SO.
+
+Bakgrunden: Som lärare har vi år efter år sett elever som kan sin religion och historia — men inte vet hur de ska skriva på NP för att få bra betyg. Det handlar om att förstå bedömningskriterierna och träna rätt format.
+
+Därför startade vi pluggaNP.se.
+
+Vi söker nu 5 skolor som vill testa plattformen gratis inför årets NP. Hör av dig via DM om du är intresserad.
+
+#skola #nationellaprov #SO #utbildning #lärare #edtech</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Publicera på Simon och Hugos LinkedIn-profiler</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+      <div class="email-card">
+        <div class="email-card-header">
+          <div>
+            <h3>LinkedIn — Guldäpplet-inlägg</h3>
+          </div>
+          <span class="timing-badge">Organiskt</span>
+        </div>
+        <div class="email-body">Jag nominerades till Guldäpplet 2025 — Sveriges finaste lärarpris.
+
+Det hedrar mig enormt. Men det som driver mig är inte priset — det är eleverna som sitter i provlokalen och inte vet hur de ska visa det de faktiskt kan.
+
+Nationella proven bedömer inte bara kunskap. De bedömer förmåga att resonera analytiskt i ett specifikt format. Det är en teknik. Den kan läras ut.
+
+Det är vad pluggaNP.se gör.
+
+Om din skola vill ge sina niondeklassare det stödet inför årets NP — hör av dig. Vi erbjuder gratis tillgång till pilotskolor just nu.
+
+#lärare #guldäpplet #nationellaprov #plugganp</div>
+        <div class="email-card-footer">
+          <div style="font-size:0.78rem;color:var(--gray-400);">Publicera på Simons LinkedIn. Personlig ton är effektivt.</div>
+          <button class="copy-btn" onclick="copyEmail(this)">Kopiera</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--gray-200);display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline">← Alla kategorier</a>
+      <a href="designade.html" class="btn btn-dark">Designade annonser →</a>
+      <a href="../index.html" class="btn btn-outline">Kampanjstrategi</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>pluggaNP.se — E-postmallar Skolor &amp; Huvudmän | <a href="index.html">Annonsbibliotek</a></p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function copyEmail(btn) {
+  const card = btn.closest('.email-card');
+  const body = card.querySelector('.email-body');
+  const subject = card.querySelector('.email-subject');
+  let text = '';
+  if (subject) text += subject.innerText + '\n\n';
+  text += body.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Kopierad!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Kopiera'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
