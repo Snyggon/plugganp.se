@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marknadsföringskampanj — pluggaNP.se</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.strategy-card { border-left: 4px solid var(--blue); padding: 1.5rem; background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; box-shadow: var(--shadow); margin-bottom: 1rem; }
+.strategy-card h4 { color: var(--blue); margin-bottom: 0.5rem; }
+.insight-box { background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: #fff; border-radius: var(--radius); padding: 2rem; margin: 2rem 0; }
+.insight-box h3 { color: #fff; margin-bottom: 0.75rem; }
+.insight-box p { color: rgba(255,255,255,0.85); }
+.competitor-table-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-top: 1.5rem; }
+.budget-bar { background: var(--bg); border-radius: var(--radius); padding: 1.5rem; }
+.budget-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.budget-label { min-width: 200px; font-size: 0.88rem; font-weight: 600; }
+.budget-track { flex: 1; height: 10px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.budget-fill { height: 100%; border-radius: 100px; transition: width 0.8s; }
+.budget-amount { font-size: 0.88rem; font-weight: 700; color: var(--blue); min-width: 60px; text-align: right; }
+.target-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2rem; border-top: 4px solid; }
+.target-card.ungdomar { border-color: #8B5CF6; }
+.target-card.foraldrar { border-color: #10B981; }
+.target-card.huvudman { border-color: var(--amber); }
+.target-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+ul.checklist { list-style: none; margin-top: 0.75rem; }
+ul.checklist li { padding: 0.35rem 0; font-size: 0.9rem; color: var(--text); }
+ul.checklist li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+.week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.week-card { background: var(--card); border-radius: var(--radius-sm); padding: 1.25rem; box-shadow: var(--shadow); text-align: center; }
+.week-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 0.5rem; }
+.week-focus { font-weight: 700; font-size: 0.92rem; color: var(--blue); margin-bottom: 0.5rem; }
+.week-desc { font-size: 0.8rem; color: var(--text-muted); }
+.priority-high { color: #EF4444; font-weight: 700; }
+.priority-mid { color: var(--amber); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">plugga<span>NP</span>.se <span style="font-size:0.7rem;font-weight:400;color:rgba(255,255,255,0.5);margin-left:0.5rem;">Kampanjstrategi</span></div>
+  <ul class="nav-links">
+    <li><a href="#strategi">Strategi</a></li>
+    <li><a href="#malgrupper">Målgrupper</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#konkurrens">Konkurrens</a></li>
+    <li><a href="#tidsplan">Tidsplan</a></li>
+    <li><a href="annonser/index.html" class="active" style="background:var(--amber);color:var(--blue-dark);">📢 Alla annonser</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-badges">
+    <span class="badge badge-amber">🎯 Kampanjstrategi 2026</span>
+    <span class="badge badge-white">Budget: 4 000 kr</span>
+    <span class="badge badge-white">6 veckor</span>
+    <span class="badge badge-white">3 målgrupper</span>
+  </div>
+  <h1>Marknadsföringskampanj<br>pluggaNP.se</h1>
+  <p>Komplett kampanjstrategi — ungdomar, föräldrar och huvudmän. First movers på en outnyttjad marknad.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+    <a href="annonser/index.html" class="btn btn-primary">📢 Se alla annonser</a>
+    <a href="#strategi" class="btn btn-secondary">Läs strategin ↓</a>
+  </div>
+</div>
+
+<!-- STRATEGIC OVERVIEW -->
+<section class="section" id="strategi">
+  <div class="container">
+    <div class="section-header">
+      <h2>Strategisk utgångspunkt</h2>
+      <p>Tre insikter som styr varje beslut i kampanjen</p>
+    </div>
+
+    <div class="insight-box">
+      <h3>⚡ Timingen är extrem — och det är en fördel</h3>
+      <p>NP i SO infaller april–maj 2026. Det finns ca 6 veckor kvar. Det innebär att 2026 har ett dubbelt syfte: <strong>sälja nu</strong> och <strong>bygga social proof för 2027.</strong> Varje elev som använder plattformen nu är ett testimonial, ett proof-of-concept och en ambassadör.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:2rem;">
+      <div class="strategy-card">
+        <h4>🏆 First movers</h4>
+        <p>Ingen konkurrent har hittats som specifikt fokuserar på NP-förberedelse i SO. Ni äger positioneringen. "Sveriges enda plattform specifikt för NP i SO" — det är ett exklusivt påstående.</p>
+      </div>
+      <div class="strategy-card">
+        <h4>👨‍🏫 Credentials är guld</h4>
+        <p>Simon nominerad till Guldäpplet 2025. Hugo lärare + Uppsala-forskare. Johanna 6 år religionsvetenskap i 4 länder. Det är inte ett techbolag som gissar — det är lärare som vet.</p>
+      </div>
+      <div class="strategy-card">
+        <h4>💡 Sweet spot i pris</h4>
+        <p>Gratisgränsen: volontärlärare & UR-videos. Premiumgränsen: privatlärare 300–400 kr/h. pluggaNP.se: 200 kr för hela kursen. Det är ett tomt prissegment med hög efterfrågan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÅLGRUPPER -->
+<section class="section" id="malgrupper" style="background:var(--card);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tre målgrupper — tre strategier</h2>
+      <p>Varje målgrupp nås på olika sätt med olika budskap</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="target-card ungdomar">
+        <div class="target-icon">🎮</div>
+        <h3>Ungdomar</h3>
+        <p style="margin-bottom:1rem;">Åk 9, ca 15–16 år. Primär plattform: TikTok + Instagram. Budget: 0 kr (enbart organiskt). Tonalitet: kompis, energisk, ärlig.</p>
+        <ul class="checklist">
+          <li>Organiskt TikTok-innehåll dagligen</li>
+          <li>Instagram Reels + Stories + Karuseller</li>
+          <li>Edutainment — lär ut och marknadsför samtidigt</li>
+          <li>Word-of-mouth via delbar content</li>
+          <li>Gratis smakprov för att sänka tröskeln</li>
+        </ul>
+        <div style="margin-top:1rem;">
+          <a href="annonser/ungdomar.html" class="btn btn-outline btn-sm">Se 30 annonser →</a>
+        </div>
+      </div>
+
+      <div class="target-card foraldrar">
+        <div class="target-icon">👨‍👩‍👧</div>
+        <h3>Föräldrar</h3>
+        <p style="margin-bottom:1rem;">Ca 38–52 år. Primär plattform: Facebook + Instagram. Budget: 2 500–3 000 kr Meta Ads. Tonalitet: lugn, faktabaserad, trygg.</p>
+        <ul class="checklist">
+          <li>Meta Ads med målgruppsinriktning mot föräldrar</li>
+          <li>Facebook-grupper (gratis, hög ROI)</li>
+          <li>PR till skolmedia och lokaltidningar</li>
+          <li>Retargeting mot besökare av landningssidan</li>
+          <li>Gratis NP-guide som lead magnet</li>
+        </ul>
+        <div style="margin-top:1rem;">
+          <a href="annonser/foraldrar.html" class="btn btn-outline btn-sm">Se 30 annonser →</a>
+        </div>
+      </div>
+
+      <div class="target-card huvudman">
+        <div class="target-icon">🏫</div>
+        <h3>Huvudmän & Skolor</h3>
+        <p style="margin-bottom:1rem;">Rektorer, SO-lärare, utbildningschefer. Kanal: kall e-post + LinkedIn. Budget: 0 kr. Tonalitet: formell, evidensbaserad, saklig.</p>
+        <ul class="checklist">
+          <li>Personaliserade e-postmallar till rektorer</li>
+          <li>Gratis pilotprogram till 3–5 skolor</li>
+          <li>Organisk LinkedIn-närvaro</li>
+          <li>SO-lärare via Facebook-grupper</li>
+          <li>Professionellt faktablad (PDF)</li>
+        </ul>
+        <div style="margin-top:1rem;">
+          <a href="#" class="btn btn-outline btn-sm">Se e-postmallar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JURIDIK UNGDOMAR -->
+<section class="section" id="juridik">
+  <div class="container container-narrow">
+    <div class="section-header">
+      <h2>Marknadsföring till ungdomar — juridik</h2>
+      <p>Vad lagen kräver och hur ni följer den — utan att kompromissa med effekt</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h4 style="color:var(--green);margin-bottom:0.75rem;">✅ Tillåtet</h4>
+        <ul class="checklist">
+          <li>Faktabaserad urgency ("NP är om 6 veckor")</li>
+          <li>Empowerment ("Du kan klara det")</li>
+          <li>Tydlig prismärkning</li>
+          <li>Pedagogiskt innehåll som marknadsföring</li>
+          <li>Humor och igenkänning</li>
+          <li>Organisk delning och word-of-mouth</li>
+          <li>Samarbete med influencers (med #reklam)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--red);margin-bottom:0.75rem;">❌ Undvik</h4>
+        <ul style="list-style:none;">
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Rädslobaserad marknadsföring ("Du misslyckas")</li>
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Pressa ungdomar att pressa föräldrar</li>
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Dolda kostnader eller vilseledande claims</li>
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Obetecknat reklamssamarbete (#reklam saknas)</li>
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Dark patterns (osynlig ångra-knapp etc.)</li>
+          <li style="padding:0.35rem 0;font-size:0.9rem;color:var(--text);">✗ Datainsamling utan tydligt syfte (GDPR)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="insight-box" style="margin-top:1.5rem;">
+      <h3>🔑 Lösningen: Edutainment som marknadsföring</h3>
+      <p>Producera innehåll som faktiskt hjälper — "Tre saker du INTE visste om NP i religion" är inte reklam, det är utbildning. När det leder till pluggaNP.se är det organisk konvertering. Lagligt, effektivt, bygger förtroende. Det är er primära strategi mot ungdomar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="section" id="budget" style="background:var(--card);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Budgetfördelning — 4 000 kr totalt</h2>
+      <p>Maximalt utfall per krona under 6 veckor</p>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:2rem;">
+      <div class="stat-card"><div class="stat-number">0</div><div class="stat-label">kr till ungdomar<br><small style="color:var(--text-muted)">Enbart organiskt</small></div></div>
+      <div class="stat-card"><div class="stat-number">2 500</div><div class="stat-label">kr till föräldrar<br><small>Meta Ads</small></div></div>
+      <div class="stat-card"><div class="stat-number">0</div><div class="stat-label">kr till skolor<br><small>E-post + LinkedIn</small></div></div>
+      <div class="stat-card"><div class="stat-number">1 500</div><div class="stat-label">kr buffert<br><small>Verktyg, A/B-test</small></div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:1.5rem;">Meta Ads-struktur (2 500 kr / 6 veckor)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kampanj</th><th>Budget</th><th>Syfte</th><th>Targeting</th><th>Vecka</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Awareness</strong></td><td>500 kr</td><td>Räckvidd & brand awareness</td><td>Föräldrar 38–52, Sverige</td><td>1–2</td></tr>
+            <tr><td><strong>Konvertering</strong></td><td>1 500 kr</td><td>Trafik till landningssida</td><td>Föräldrar + lookalike</td><td>2–5</td></tr>
+            <tr><td><strong>Retargeting</strong></td><td>500 kr</td><td>Återhämta intresserade</td><td>Landningssidebesökare</td><td>3–6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONKURRENSANALYS -->
+<section class="section" id="konkurrens">
+  <div class="container">
+    <div class="section-header">
+      <h2>Konkurrensanalys</h2>
+      <p>Vad marknaden ser ut och var ni passar in</p>
+    </div>
+
+    <div class="insight-box" style="background:linear-gradient(135deg, #064E3B, #10B981);">
+      <h3>🎯 Ni har rätt — det finns ingen direkt konkurrent</h3>
+      <p>Ingen aktör på marknaden erbjuder en digital plattform specifikt byggd för NP-förberedelse i SO. Det är ett helt tomt segment. Ni är genuint first movers.</p>
+    </div>
+
+    <div class="competitor-table-wrap">
+      <table>
+        <thead><tr><th>Aktör</th><th>Vad de gör</th><th>Pris</th><th>Hot-nivå</th><th>Varför inte er konkurrent</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Albert Teen</strong></td><td>NP-app för matematik</td><td>Okänd</td><td style="color:#F59E0B;font-weight:700;">⚠️ Bevaka</td><td>Fokuserar på matematik — inte SO</td></tr>
+          <tr><td><strong>Allakando</strong></td><td>Läxhjälp, marknadsledare</td><td>189–399 kr/h</td><td style="color:var(--green);font-weight:700;">✅ Låg</td><td>Privatlärare, helt annan modell</td></tr>
+          <tr><td><strong>Studybuddy</strong></td><td>Läxhjälp med NP-paket</td><td>375 kr/h</td><td style="color:var(--green);font-weight:700;">✅ Låg</td><td>Dyrt, inte digitalt NP-specifikt</td></tr>
+          <tr><td><strong>Mattecentrum</strong></td><td>Gratis matten-stöd</td><td>Gratis</td><td style="color:var(--green);font-weight:700;">✅ Låg</td><td>Enbart matematik, volontärer</td></tr>
+          <tr><td><strong>Nomp</strong></td><td>Gamifierad matten-app</td><td>Gratis</td><td style="color:var(--green);font-weight:700;">✅ Låg</td><td>Enbart matematik, generell</td></tr>
+          <tr><td><strong>UR "Orka plugga"</strong></td><td>NP-videor, gratis</td><td>Gratis</td><td style="color:#F59E0B;font-weight:700;">⚠️ Indirekt</td><td>Passivt innehåll, inte interaktivt</td></tr>
+          <tr><td><strong>Quizlet</strong></td><td>Flashcards globalt</td><td>Freemium</td><td style="color:var(--green);font-weight:700;">✅ Låg</td><td>Generalist, inget NP-fokus</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem; border-left:4px solid var(--amber);">
+      <h4 style="color:var(--blue);margin-bottom:0.5rem;">📣 Formulering som utnyttjar first-mover-fördelen</h4>
+      <p style="font-size:1.05rem;font-style:italic;color:var(--text);">"Det finns ingen annanstans. pluggaNP.se är det enda stället som förbereder dig specifikt för nationella proven i SO."</p>
+      <p style="margin-top:0.5rem;">Det är inte skryt — det är en marknadsbeskrivning. Och det skapar omedelbar nyfikenhet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIDSPLAN -->
+<section class="section" id="tidsplan" style="background:var(--card);">
+  <div class="container">
+    <div class="section-header">
+      <h2>6-veckorsplan</h2>
+      <p>Vad som händer varje vecka — prioriterat</p>
+    </div>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-label priority-high">Nu — Kritisk</div>
+        <div class="week-focus">Lansering</div>
+        <div class="week-desc">Starta TikTok + Instagram dag 1. Posta direkt. Identifiera 5 pilotskolor. Skicka rektorsmail.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label priority-high">V1 — Kritisk</div>
+        <div class="week-focus">Betalt & PR</div>
+        <div class="week-desc">Starta Meta-annons mot föräldrar (2 500 kr). Posta i 10 Facebook-grupper. Skicka pressmeddelande.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label priority-high">V2 — Hög</div>
+        <div class="week-focus">Optimering</div>
+        <div class="week-desc">Optimera bäst presterande annons. Följ upp pilotskolor. Publicera första organiska testimonials.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label priority-mid">V3 — Hög</div>
+        <div class="week-focus">Retargeting</div>
+        <div class="week-desc">Starta retargeting-kampanj. Samla in och publicera testimonials. Ny annonsvinkel.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label priority-mid">V4 — Medel</div>
+        <div class="week-focus">Urgency</div>
+        <div class="week-desc">"3 veckor kvar till NP"-kampanj. Urgency-annonser mot båda målgrupper.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label priority-mid">V5–6 — Medel</div>
+        <div class="week-focus">Last call</div>
+        <div class="week-desc">Sista chansen-kampanj. Dokumentera resultat och testimonials för 2027-planering.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST IN CLASS -->
+<section class="section" id="bestinclass">
+  <div class="container">
+    <div class="section-header">
+      <h2>Best-in-class — lärdom från marknadsledare</h2>
+      <p>Vad de bästa gjort och hur pluggaNP.se tillämpar det</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">🦉 Duolingo → Mot ungdomar</h3>
+        <p>Gamifiering, streak-kultur och virala TikToks med humoristisk ton. Freemium sänker tröskeln till noll.</p>
+        <hr style="margin:1rem 0;border-color:var(--border);">
+        <h4 style="color:var(--blue);">pluggaNP.se tillämpar:</h4>
+        <ul class="checklist">
+          <li>Daglig TikTok med humor och insidertips</li>
+          <li>Gratis kapitel (smakprov) för noll-tröskel</li>
+          <li>Streak-funktion i plattformen (en dag i taget)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">📸 Photomath → Word-of-mouth</h3>
+        <p>Omedelbart värde löste ett akut problem. Noll marknadsföringsbudget — elever berättade för varandra.</p>
+        <hr style="margin:1rem 0;border-color:var(--border);">
+        <h4 style="color:var(--blue);">pluggaNP.se tillämpar:</h4>
+        <ul class="checklist">
+          <li>Smakprov-upplevelse: svara på 3 NP-frågor gratis</li>
+          <li>Delbar score på Instagram → viral räckvidd</li>
+          <li>Registrering efter värde, inte före</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">📚 Kumon → Föräldrar</h3>
+        <p>Byggt på credentials och metodtrovärdighet. Lokala word-of-mouth nätverk och föräldraforum.</p>
+        <hr style="margin:1rem 0;border-color:var(--border);">
+        <h4 style="color:var(--blue);">pluggaNP.se tillämpar:</h4>
+        <ul class="checklist">
+          <li>Facebook-föräldragrupper som primärkanal</li>
+          <li>Gratis inledningsession för att visa värde</li>
+          <li>"Bjud in ett barn gratis" — föräldrar hänvisar</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">🏫 Matteboken.se → Skolor</h3>
+        <p>Startade gratis, byggde förtroende och vanor. Blev go-to-resursen organiskt. Monetiserade via skolavtal.</p>
+        <hr style="margin:1rem 0;border-color:var(--border);">
+        <h4 style="color:var(--blue);">pluggaNP.se tillämpar:</h4>
+        <ul class="checklist">
+          <li>Gör NP-infosidan gratis och extremt bra</li>
+          <li>Bli Matteboken för NP-information</li>
+          <li>Bygg användarbas 2026 → sälj till kommuner 2027</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--blue);padding:4rem 2rem;text-align:center;">
+  <h2 style="color:#fff;margin-bottom:1rem;">Redo att se annonserna?</h2>
+  <p style="color:rgba(255,255,255,0.8);max-width:480px;margin:0 auto 2rem;">105 annonser, kategoriserade och klara att använda. Kopiera direkt och publicera.</p>
+  <a href="annonser/index.html" class="btn btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">📢 Se alla annonser →</a>
+</section>
+
+<footer>
+  <p>pluggaNP.se — Marknadsföringskampanj 2026 | <a href="https://plugganp.se">plugganp.se</a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
