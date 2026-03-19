@@ -43,6 +43,16 @@
   --shadow:     0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
   --shadow-lg:  0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
   --shadow-xl:  0 24px 64px rgba(0,0,0,0.16);
+
+  /* Legacy aliases — keeps index.html working with old variable names */
+  --amber:      #C9A84C;
+  --blue-light: #3B68D8;
+  --blue-dark:  #0D1F5C;
+  --card:       #FFFFFF;
+  --bg:         #F8F7F4;
+  --text:       #0F172A;
+  --text-muted: #9C9A90;
+  --border:     #E2E0D8;
 }
 
 /* ---- RESET ---- */
@@ -856,6 +866,35 @@ footer {
 }
 footer a { color: var(--gold); }
 footer a:hover { color: #D4B055; text-decoration: none; }
+
+/* ---- MISSING COMPONENT ALIASES ---- */
+
+/* Hero badges container */
+.hero-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+
+/* badge-amber alias for badge-gold */
+.badge-amber { background: var(--gold); color: var(--black); }
+
+/* btn-secondary (used on dark hero backgrounds) */
+.btn-secondary { background: rgba(255,255,255,0.1); color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); }
+.btn-secondary:hover { background: rgba(255,255,255,0.18); text-decoration: none; color: var(--white); }
+
+/* stat-card (used in index.html budget section) */
+.stat-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+.stat-number { font-family: var(--font-display); font-size: 2.5rem; color: var(--navy); line-height: 1; margin-bottom: 0.25rem; }
+.stat-label { font-size: 0.8rem; color: var(--gray-400); font-weight: 500; line-height: 1.4; }
+
+/* category-card icon/count classes (annonser/index.html) */
+.category-card .category-icon { font-size: 2rem; line-height: 1; margin-bottom: 0.25rem; }
+.category-card .category-count {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+}
 
 /* ---- HIDDEN ---- */
 .ad-card[hidden] { display: none !important; }
